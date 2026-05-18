@@ -35,29 +35,49 @@ Open separate terminals for each service:
 
 3. Test Flow
 Register & Login: POST /api/auth/register → POST /api/auth/login
+ 
 Create Order: POST /api/orders (Bearer token required)
+
 Monitor Events: RabbitMQ UI → Exchanges → app.exchange
+
 API Docs: http://localhost:<port>/swagger-ui.html
+
+
 🔑 Architectural Decisions
 Strict Layer Boundaries: domain/ contains zero Spring/JPA annotations. Business rules are framework-agnostic.
+
 Interface-Driven Design: Application layer depends on contracts (EventPublisher, UserRepository), not implementations.
+
 Retry & Dead Letter Queue: Failed RabbitMQ messages auto-retry 3x before routing to dlq.q for manual inspection.
+
 Idempotency Ready: Event consumers include duplicate-check logic to prevent double-processing.
+
 Stateless Deployment: No server-side sessions; JWT validation middleware enforces security across services.
+
 Tech Stack
+
 Runtime: Java 21, Spring Boot 4.x
+
 Messaging: RabbitMQ (Topic Exchange), Spring AMQP
+
 Data: PostgreSQL (per-service), Spring Data JPA, HikariCP
+
 Security: Spring Security, JWT (JJWT)
+
 DevOps: Docker Compose, Maven Wrapper, Swagger/OpenAPI 3
+
 Utilities: Lombok, Spring Boot DevTools, Validation API
+
+
 📌 Notes for Reviewers
-auth-service and order-service are fully implemented. Remaining services follow the same architectural contract and are scaffolded for rapid business-logic integration.
+auth-service and order-service are fully implemented. Remaining services follow the same 
+
+architectural contract and are scaffolded for rapid business-logic integration.
+
+
 Configuration is environment-agnostic. Secrets and ports are standardized for local development.
-CI/CD, Kubernetes manifests, and distributed tracing are scoped for the next iteration.
 
-
----
+CI/CD, Kubernetes manifests, and distributed tracing are scoped for the next iteration..
 
 ### 📥 How to Push It
 ```powershell
