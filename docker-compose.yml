@@ -1,0 +1,47 @@
+version: '3.8'
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  auth-db:
+    image: postgres:15
+    container_name: auth-db
+    environment: [POSTGRES_DB=auth_db, POSTGRES_USER=postgres, POSTGRES_PASSWORD=postgres]
+    ports: ["5431:5432"]
+
+  order-db:
+    image: postgres:15
+    container_name: order-db
+    environment: [POSTGRES_DB=order_db, POSTGRES_USER=postgres, POSTGRES_PASSWORD=postgres]
+    ports: ["5432:5432"]
+
+  payment-db:
+    image: postgres:15
+    container_name: payment-db
+    environment: [POSTGRES_DB=payment_db, POSTGRES_USER=postgres, POSTGRES_PASSWORD=postgres]
+    ports: ["5433:5432"]
+
+  inventory-db:
+    image: postgres:15
+    container_name: inventory-db
+    environment: [POSTGRES_DB=inventory_db, POSTGRES_USER=postgres, POSTGRES_PASSWORD=postgres]
+    ports: ["5434:5432"]
+
+  shipping-db:
+    image: postgres:15
+    container_name: shipping-db
+    environment: [POSTGRES_DB=shipping_db, POSTGRES_USER=postgres, POSTGRES_PASSWORD=postgres]
+    ports: ["5435:5432"]
+
+  notification-db:
+    image: postgres:15
+    container_name: notification-db
+    environment: [POSTGRES_DB=notification_db, POSTGRES_USER=postgres, POSTGRES_PASSWORD=postgres]
+    ports: ["5436:5432"]
